@@ -9,6 +9,9 @@ Newsletters
 
 <h3 class="ui header">Current School Year</h3>
 <div class="ui newsletter list">
+  <a class="item" href="{{ site.baseurl }}/assets/newsletters/2026-2027/COH_December_2026_Newsletter.pdf">
+    December 2026
+  </a>
   <a class="item" href="{{ site.baseurl }}/assets/newsletters/2026-2027/COH_November_2026_Newsletter.pdf">
     November 2026
   </a>
