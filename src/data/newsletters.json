@@ -3,6 +3,7 @@
     "year": "2026–2027",
     "current": true,
     "issues": [
+      { "label": "January 2027", "href": "/assets/newsletters/2026-2027/COH_January_2027_Newsletter.pdf" },
       { "label": "December 2026", "href": "/assets/newsletters/2026-2027/COH_December_2026_Newsletter.pdf" },
       { "label": "November 2026", "href": "/assets/newsletters/2026-2027/COH_November_2026_Newsletter.pdf" },
       { "label": "October 2026", "href": "/assets/newsletters/2026-2027/COH_October_2026_Newsletter.pdf" },
