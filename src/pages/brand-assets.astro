@@ -51,20 +51,7 @@ const set = (prefix: string, picture: string) => [
   },
 ];
 
-const logos = [
-  {
-    id: "primary",
-    title: "Primary logo: Sunrise friends",
-    intro: "The main Children of Hope logo, used on the website. Reach for this one first.",
-    groups: set("", "sun and children"),
-  },
-  {
-    id: "alternate",
-    title: "Alternate logo: Mission badge",
-    intro: "A second version built around the mission church, with the same lettering. Use it where the church connection matters, such as church bulletins and shared events.",
-    groups: set("mission-", "badge"),
-  },
-];
+const groups = set("", "badge");
 
 const colors = [
   ["Navy", "#2C3E50"], ["Cream", "#FBF7EF"], ["Gold", "#F2A516"], ["Blue", "#1F74C4"],
@@ -85,17 +72,11 @@ const colors = [
 
   <section class="coh-pad all">
     <a class="coh-btn zip" href={`${BASE}/children-of-hope-logo.zip`} download>Download everything (.zip)</a>
-    <p class="jump">Jump to: <a href="#primary">Primary logo</a> · <a href="#alternate">Alternate logo</a></p>
   </section>
 
-  {logos.map((logo) => (
-    <section class="coh-pad logo-head" id={logo.id}>
-      <h2>{logo.title}</h2>
-      <p class="note">{logo.intro}</p>
-    </section>
-    <>{logo.groups.map((g) => (
+  {groups.map((g) => (
     <section class="coh-pad group">
-      <h3 class="sub">{g.title}</h3>
+      <h2>{g.title}</h2>
       <p class="note">{g.note}</p>
       <div class:list={["grid", { wide: g.assets[0].wide }]}>
         {g.assets.map((a) => (
@@ -115,7 +96,6 @@ const colors = [
         ))}
       </div>
     </section>
-    ))}</>
   ))}
 
   <section class="coh-pad logo-head last">
@@ -134,15 +114,12 @@ const colors = [
 
 <style>
   .all { padding-top: 24px; }
-  .jump { font-size: 14px; color: var(--coh-body); margin: 18px 0 0; }
-  .jump a { color: #1F5F8B; font-weight: 700; text-decoration: underline; }
   .zip { display: inline-block; background: var(--coh-gold); color: #2C3E50; font-weight: 800; font-size: 15px; padding: 14px 24px; border-radius: var(--coh-r-pill); box-shadow: var(--coh-shadow-cta); }
   .logo-head { padding-top: 64px; }
   .logo-head .note { margin-bottom: 0; }
   .logo-head.last { padding-bottom: 72px; }
   .logo-head.last .note { margin-bottom: 20px; }
-  .group { padding-top: 32px; }
-  .sub { font-weight: 800; font-size: 18px; color: var(--coh-ink); margin: 0 0 4px; }
+  .group { padding-top: 48px; }
   h2 { font-weight: 800; font-size: 24px; letter-spacing: -.02em; color: var(--coh-ink); margin: 0 0 6px; }
   .note { font-size: 15px; line-height: 1.6; color: var(--coh-body); margin: 0 0 20px; max-width: 640px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
