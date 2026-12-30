@@ -22,21 +22,21 @@ const variant = (layout: string, name: string, use: string, pngs: [string, strin
     ],
   }));
 
-const groups: { title: string; note: string; assets: Asset[] }[] = [
+const set = (prefix: string, picture: string) => [
   {
     title: "Horizontal logo",
-    note: "The main logo. Use it for the website header, letterhead and email signatures.",
-    assets: variant("horizontal", "Horizontal", "", [["PNG 2400 px", ""], ["PNG 800 px", "-800"]], true),
+    note: "Use it for the website header, letterhead and email signatures.",
+    assets: variant(`${prefix}horizontal`, "Horizontal", "", [["PNG 2400 px", ""], ["PNG 800 px", "-800"]], true),
   },
   {
     title: "Stacked logo",
-    note: "The sun and children above the name. Use it for signs, flyers, T-shirts and anywhere roughly square.",
-    assets: variant("stacked", "Stacked", "", [["PNG 1600 px", ""], ["PNG 600 px", "-600"]]),
+    note: `The ${picture} above the name. Use it for signs, flyers, T-shirts and anywhere roughly square.`,
+    assets: variant(`${prefix}stacked`, "Stacked", "", [["PNG 1600 px", ""], ["PNG 600 px", "-600"]]),
   },
   {
     title: "Mark only",
     note: "The picture without words. Use it for stickers, icons and small spaces.",
-    assets: variant("mark", "Mark", "", [["PNG 1024 px", ""], ["PNG 512 px", "-512"], ["PNG 192 px", "-192"]]),
+    assets: variant(`${prefix}mark`, "Mark", "", [["PNG 1024 px", ""], ["PNG 512 px", "-512"], ["PNG 192 px", "-192"]]),
   },
   {
     title: "Social profile pictures",
@@ -44,10 +44,25 @@ const groups: { title: string; note: string; assets: Asset[] }[] = [
     assets: ["cream", "white", "navy"].map((bg) => ({
       name: `Profile picture · ${bg}`,
       use: "",
-      preview: `${BASE}/png/social-avatar-${bg}.png`,
+      preview: `${BASE}/png/${prefix}social-avatar-${bg}.png`,
       dark: bg === "navy",
-      files: [{ label: "PNG 1080 px", href: `${BASE}/png/social-avatar-${bg}.png` }],
+      files: [{ label: "PNG 1080 px", href: `${BASE}/png/${prefix}social-avatar-${bg}.png` }],
     })),
+  },
+];
+
+const logos = [
+  {
+    id: "primary",
+    title: "Primary logo: Sunrise friends",
+    intro: "The main Children of Hope logo, used on the website. Reach for this one first.",
+    groups: set("", "sun and children"),
+  },
+  {
+    id: "alternate",
+    title: "Alternate logo: Mission badge",
+    intro: "A second version built around the mission church, with the same lettering. Use it where the church connection matters, such as church bulletins and shared events.",
+    groups: set("mission-", "badge"),
   },
 ];
 
@@ -70,11 +85,17 @@ const colors = [
 
   <section class="coh-pad all">
     <a class="coh-btn zip" href={`${BASE}/children-of-hope-logo.zip`} download>Download everything (.zip)</a>
+    <p class="jump">Jump to: <a href="#primary">Primary logo</a> · <a href="#alternate">Alternate logo</a></p>
   </section>
 
-  {groups.map((g) => (
+  {logos.map((logo) => (
+    <section class="coh-pad logo-head" id={logo.id}>
+      <h2>{logo.title}</h2>
+      <p class="note">{logo.intro}</p>
+    </section>
+    <>{logo.groups.map((g) => (
     <section class="coh-pad group">
-      <h2>{g.title}</h2>
+      <h3 class="sub">{g.title}</h3>
       <p class="note">{g.note}</p>
       <div class:list={["grid", { wide: g.assets[0].wide }]}>
         {g.assets.map((a) => (
@@ -83,7 +104,7 @@ const colors = [
               <img src={a.preview} alt={a.name} loading="lazy" />
             </div>
             <div class="meta">
-              <h3>{a.name}</h3>
+              <h4>{a.name}</h4>
               <ul>
                 {a.files.map((f) => (
                   <li><a href={f.href} download>{f.label}</a></li>
@@ -94,9 +115,10 @@ const colors = [
         ))}
       </div>
     </section>
+    ))}</>
   ))}
 
-  <section class="coh-pad group last">
+  <section class="coh-pad logo-head last">
     <h2>Colors</h2>
     <p class="note">The typeface is Inter. Please don't stretch, recolor or add effects to the logo.</p>
     <ul class="swatches">
@@ -112,9 +134,15 @@ const colors = [
 
 <style>
   .all { padding-top: 24px; }
+  .jump { font-size: 14px; color: var(--coh-body); margin: 18px 0 0; }
+  .jump a { color: #1F5F8B; font-weight: 700; text-decoration: underline; }
   .zip { display: inline-block; background: var(--coh-gold); color: #2C3E50; font-weight: 800; font-size: 15px; padding: 14px 24px; border-radius: var(--coh-r-pill); box-shadow: var(--coh-shadow-cta); }
-  .group { padding-top: 48px; }
-  .group.last { padding-bottom: 72px; }
+  .logo-head { padding-top: 64px; }
+  .logo-head .note { margin-bottom: 0; }
+  .logo-head.last { padding-bottom: 72px; }
+  .logo-head.last .note { margin-bottom: 20px; }
+  .group { padding-top: 32px; }
+  .sub { font-weight: 800; font-size: 18px; color: var(--coh-ink); margin: 0 0 4px; }
   h2 { font-weight: 800; font-size: 24px; letter-spacing: -.02em; color: var(--coh-ink); margin: 0 0 6px; }
   .note { font-size: 15px; line-height: 1.6; color: var(--coh-body); margin: 0 0 20px; max-width: 640px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
@@ -124,7 +152,7 @@ const colors = [
   .preview.dark { background: var(--coh-ink); }
   .preview img { display: block; max-width: 100%; max-height: 138px; width: auto; height: auto; }
   .meta { padding: 18px 20px 20px; }
-  h3 { font-weight: 700; font-size: 15px; color: var(--coh-ink); margin: 0 0 12px; text-transform: none; }
+  h4 { font-weight: 700; font-size: 15px; color: var(--coh-ink); margin: 0 0 12px; text-transform: none; }
   ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .meta a { display: inline-block; font-size: 13px; font-weight: 700; color: #1F5F8B; background: #E4F1FA; padding: 9px 14px; border-radius: var(--coh-r-pill); }
   .meta a:hover { background: var(--coh-sky-soft); }
