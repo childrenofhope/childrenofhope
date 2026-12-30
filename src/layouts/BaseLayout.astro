@@ -19,9 +19,11 @@ interface Props {
   description?: string;
   /** Path-relative or absolute OG image; defaults to the logo. */
   ogImage?: string;
+  /** Keep this page out of search engines even on production. */
+  noindex?: boolean;
 }
 
-const { title, description = SITE.defaultDescription, ogImage = SITE.ogImage } = Astro.props;
+const { title, description = SITE.defaultDescription, ogImage = SITE.ogImage, noindex: pageNoindex = false } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href.replace(/\.html$/, "");
 const ogImageUrl = new URL(ogImage, SITE.url).href;
@@ -34,7 +36,7 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 // Staging guard. Set PUBLIC_NOINDEX in a non-production Pages project (e.g. the
 // new.childrenofhopecdc.com preview site) so search engines skip it and it never
 // competes with the live site. Unset on production — nothing is emitted.
-const noindex = import.meta.env.PUBLIC_NOINDEX === "true";
+const noindex = pageNoindex || import.meta.env.PUBLIC_NOINDEX === "true";
 
 const jsonLd = {
   "@context": "https://schema.org",

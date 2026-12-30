@@ -1,0 +1,136 @@
+---
+// Unlinked page: shared by direct URL only. Not in the nav, footer or sitemap,
+// and marked noindex so search engines skip it.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+
+const BASE = "/assets/brand";
+
+interface File { label: string; href: string; }
+interface Asset { name: string; use: string; preview: string; dark: boolean; wide?: boolean; files: File[]; }
+
+const variant = (layout: string, name: string, use: string, pngs: [string, string][], wide = false): Asset[] =>
+  (["light", "dark"] as const).map((bg) => ({
+    name: `${name} · for ${bg} backgrounds`,
+    use,
+    preview: `${BASE}/svg/${layout}-on-${bg}.svg`,
+    dark: bg === "dark",
+    wide,
+    files: [
+      { label: "SVG", href: `${BASE}/svg/${layout}-on-${bg}.svg` },
+      ...pngs.map(([label, suffix]) => ({ label, href: `${BASE}/png/${layout}-on-${bg}${suffix}.png` })),
+    ],
+  }));
+
+const groups: { title: string; note: string; assets: Asset[] }[] = [
+  {
+    title: "Horizontal logo",
+    note: "The main logo. Use it for the website header, letterhead and email signatures.",
+    assets: variant("horizontal", "Horizontal", "", [["PNG 2400 px", ""], ["PNG 800 px", "-800"]], true),
+  },
+  {
+    title: "Stacked logo",
+    note: "The sun and children above the name. Use it for signs, flyers, T-shirts and anywhere roughly square.",
+    assets: variant("stacked", "Stacked", "", [["PNG 1600 px", ""], ["PNG 600 px", "-600"]]),
+  },
+  {
+    title: "Mark only",
+    note: "The picture without words. Use it for stickers, icons and small spaces.",
+    assets: variant("mark", "Mark", "", [["PNG 1024 px", ""], ["PNG 512 px", "-512"], ["PNG 192 px", "-192"]]),
+  },
+  {
+    title: "Social profile pictures",
+    note: "Square images with a solid background, ready for Facebook and Instagram.",
+    assets: ["cream", "white", "navy"].map((bg) => ({
+      name: `Profile picture · ${bg}`,
+      use: "",
+      preview: `${BASE}/png/social-avatar-${bg}.png`,
+      dark: bg === "navy",
+      files: [{ label: "PNG 1080 px", href: `${BASE}/png/social-avatar-${bg}.png` }],
+    })),
+  },
+];
+
+const colors = [
+  ["Navy", "#2C3E50"], ["Cream", "#FBF7EF"], ["Gold", "#F2A516"], ["Blue", "#1F74C4"],
+  ["Teal", "#17A398"], ["Red", "#E23D3D"],
+];
+---
+
+<BaseLayout
+  title="Brand Assets"
+  description="Logo files for Children of Hope Child Development Center."
+  noindex={true}
+>
+  <PageHero
+    eyebrow="Brand assets"
+    title="Logo files."
+    lead="Download the Children of Hope logo in the layout and format you need. SVG files stay sharp at any size and are best for print; PNG files have a transparent background and work in Word, Google Docs and Canva."
+  />
+
+  <section class="coh-pad all">
+    <a class="coh-btn zip" href={`${BASE}/children-of-hope-logo.zip`} download>Download everything (.zip)</a>
+  </section>
+
+  {groups.map((g) => (
+    <section class="coh-pad group">
+      <h2>{g.title}</h2>
+      <p class="note">{g.note}</p>
+      <div class:list={["grid", { wide: g.assets[0].wide }]}>
+        {g.assets.map((a) => (
+          <div class="coh-card asset">
+            <div class:list={["preview", { dark: a.dark }]}>
+              <img src={a.preview} alt={a.name} loading="lazy" />
+            </div>
+            <div class="meta">
+              <h3>{a.name}</h3>
+              <ul>
+                {a.files.map((f) => (
+                  <li><a href={f.href} download>{f.label}</a></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="coh-pad group last">
+    <h2>Colors</h2>
+    <p class="note">The typeface is Inter. Please don't stretch, recolor or add effects to the logo.</p>
+    <ul class="swatches">
+      {colors.map(([name, hex]) => (
+        <li>
+          <span class="chip" style={`background:${hex}`}></span>
+          <span><strong>{name}</strong><code>{hex}</code></span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .all { padding-top: 24px; }
+  .zip { display: inline-block; background: var(--coh-gold); color: #2C3E50; font-weight: 800; font-size: 15px; padding: 14px 24px; border-radius: var(--coh-r-pill); box-shadow: var(--coh-shadow-cta); }
+  .group { padding-top: 48px; }
+  .group.last { padding-bottom: 72px; }
+  h2 { font-weight: 800; font-size: 24px; letter-spacing: -.02em; color: var(--coh-ink); margin: 0 0 6px; }
+  .note { font-size: 15px; line-height: 1.6; color: var(--coh-body); margin: 0 0 20px; max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .grid.wide { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+  .asset { background: #fff; border-radius: var(--coh-r-card); overflow: hidden; box-shadow: var(--coh-shadow-card); }
+  .preview { background: var(--coh-paper); border-bottom: 1px solid rgba(44,62,80,.08); height: 190px; display: grid; place-items: center; padding: 26px; }
+  .preview.dark { background: var(--coh-ink); }
+  .preview img { display: block; max-width: 100%; max-height: 138px; width: auto; height: auto; }
+  .meta { padding: 18px 20px 20px; }
+  h3 { font-weight: 700; font-size: 15px; color: var(--coh-ink); margin: 0 0 12px; text-transform: none; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .meta a { display: inline-block; font-size: 13px; font-weight: 700; color: #1F5F8B; background: #E4F1FA; padding: 9px 14px; border-radius: var(--coh-r-pill); }
+  .meta a:hover { background: var(--coh-sky-soft); }
+  .swatches { gap: 14px 26px; }
+  .swatches li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--coh-ink); }
+  .swatches strong { display: block; font-weight: 700; }
+  .swatches code { font-size: 13px; color: var(--coh-body); }
+  .chip { width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(44,62,80,.15); flex: none; }
+</style>

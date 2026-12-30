@@ -1,0 +1,5 @@
+# Keep the unlinked brand assets page and its files out of search results.
+/brand-assets
+  X-Robots-Tag: noindex, nofollow
+/assets/brand/*
+  X-Robots-Tag: noindex
