@@ -68,7 +68,10 @@ const extras = [
 
   <!-- BANNER -->
   <section class="coh-pad" style="padding-top:28px;">
-    <ImageSlot src="/assets/images/play.jpg" alt="Children at play at Children of Hope" aspect="16/6" radius={22} />
+    <div class="banner-pair">
+      <ImageSlot src="/assets/images/photo-playground.jpg" alt="Two friends holding hands on the playground at Children of Hope" aspect="4/3" radius={22} position="center 60%" />
+      <ImageSlot src="/assets/images/photo-foam-day.jpg" alt="Children and teachers playing in foam on a water day at Children of Hope" aspect="4/3" radius={22} position="center 38%" />
+    </div>
   </section>
 
   <!-- INTRO -->
@@ -130,6 +133,8 @@ const extras = [
 </BaseLayout>
 
 <style>
+  .banner-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 560px) { .banner-pair { gap: 10px; } }
   .intro-wrap { padding-top: 40px; }
   .intro { max-width: 760px; }
   .intro p { font-size: 17px; line-height: 1.7; color: var(--coh-body); margin: 0 0 12px; }
